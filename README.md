@@ -2,6 +2,8 @@
 
 A machine learning-based web application that recommends suitable crops based on soil and environmental conditions, helping farmers make informed decisions for better yield and sustainability.
 
+🔗 **Live Demo:** [smart-crop-advisory-system-w4a5.onrender.com](https://smart-crop-advisory-system-w4a5.onrender.com)
+
 ## 📌 Features
 
 - Predicts the most suitable crop based on input parameters (soil nutrients, temperature, humidity, rainfall, pH, etc.)
