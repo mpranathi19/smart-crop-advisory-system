@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <div class="result-container">
+
+            <div class="top-result-card">
+
+                <h2>🤖 AI Recommendation Result</h2>
+
+                <h1>{{ prediction }}</h1>
+
+                <p class="confidence">
+                    🎯 Prediction Confidence:
+                    <strong>{{ confidence }}%</strong>
+                </p>
+
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+                </div>
+
+                <img src="{{ url_for('static', filename='images/' + image_file) }}"
+                     class="crop-image">
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="info-card">
+
+                    <h3>📋 Input Summary</h3>
+
+                    <p>Nitrogen: {{ nitrogen }}</p>
+                    <p>Phosphorus: {{ phosphorus }}</p>
+                    <p>Potassium: {{ potassium }}</p>
+                    <p>Temperature: {{ temperature }} °C</p>
+                    <p>Humidity: {{ humidity }} %</p>
+                    <p>pH Value: {{ ph }}</p>
+                    <p>Rainfall: {{ rainfall }} mm</p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>🧪 Soil Health Analysis</h3>
+
+                    <p>🟢 Nitrogen Level: {{ n_level }}</p>
+                    <p>🟡 Phosphorus Level: {{ p_level }}</p>
+                    <p>🔵 Potassium Level: {{ k_level }}</p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>💡 Why This Crop?</h3>
+
+                    {% for r in reasons %}
+                    <p>✔ {{ r }}</p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>🌿 Fertilizer Recommendation</h3>
+
+                    {% for f in fertilizer %}
+                    <p>✔ {{ f }}</p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>🌾 Other Suitable Crops</h3>
+
+                    {% for crop, prob in top3[1:] %}
+                    <p>
+                        🏆 {{ crop }} —
+                        {{ (prob*100)|round(2) }}%
+                    </p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="info-card">
+
+                    <h3>📊 Model Information</h3>
+
+                    <p>
+                        Accuracy:
+                        <strong>{{ accuracy }}%</strong>
+                    </p>
+
+                    <p>
+                        Algorithm:
+                        <strong>Random Forest Classifier</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <a href="/prefill?nitrogen={{ nitrogen }}&phosphorus={{ phosphorus }}&potassium={{ potassium }}&temperature={{ temperature }}&humidity={{ humidity }}&ph={{ ph }}&rainfall={{ rainfall }}">
+
+                    <button type="button">
+                        ✏️ Modify Inputs
+                    </button>
+
+                </a>
+
+                <a href="/">
+
+                    <button type="button">
+                        🔄 New Prediction
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
